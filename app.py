@@ -1,31 +1,31 @@
-import streamlit as st
+Ôªøimport streamlit as st
 import pandas as pd
 import os
 
-# ConfiguraciÛn de p·gina profesional
-st.set_page_config(page_title="Sistema GestiÛn", layout="wide")
+# Configuraci√≥n de p√°gina profesional
+st.set_page_config(page_title="Sistema Gesti√≥n", layout="wide")
 
 # Estilos (Tu color verde)
 st.markdown("""<style>
     .stButton>button { background-color: #2E8B57; color: white; }
 </style>""", unsafe_allow_html=True)
 
-st.title("?? Sistema de GestiÛn Profesional")
+st.title("?? Sistema de Gesti√≥n Profesional")
 
-menu = st.sidebar.radio("NavegaciÛn", ["Punto de Venta", "Productos"])
+menu = st.sidebar.radio("Navegaci√≥n", ["Punto de Venta", "Productos"])
 
 if menu == "Punto de Venta":
     st.header("Terminal de Venta")
     col1, col2 = st.columns([3, 1])
     with col1:
-        st.text_input("Escanear cÛdigo de barras...")
-        # AquÌ ir· tu carrito
+        st.text_input("Escanear c√≥digo de barras...")
+        # Aqu√≠ ir√° tu carrito
     with col2:
         st.metric("Total", "$ 0.00")
         st.button("F2 - Cobrar")
 
 elif menu == "Productos":
-    st.header("GestiÛn de Productos")
+    st.header("Gesti√≥n de Productos")
     # Tabla estilo Excel
     df = pd.DataFrame({'Cod': [123], 'Desc': ['Producto'], 'Precio': [100]})
     st.data_editor(df)
